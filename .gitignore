@@ -1,0 +1,14 @@
+logs
+*.log
+node_modules
+dist
+dist-ssr
+*.local
+.env
+server/.env
+server/data/
+.wrangler/
+.DS_Store
+*.ait
+.vite
+*.tsbuildinfo

@@ -1,0 +1,39 @@
+{
+  "name": "salary-rank",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "tsx watch server/src/index.ts",
+    "dev:all": "concurrently -k \"npm run dev:server\" \"npm run dev\"",
+    "build": "tsc -b && vite build && ait build",
+    "build:web": "tsc -b && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "deploy": "ait deploy",
+    "worker:dev": "wrangler dev --config wrangler.toml"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0",
+    "@toss/tds-mobile": "^2.5.1",
+    "@toss/tds-mobile-ait": "^2.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "@apps-in-toss/devtools": "^3.12.2",
+    "@types/node": "^22.15.21",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.2.1",
+    "oxlint": "^1.94.0",
+    "tsx": "^4.20.6",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.40.0"
+  }
+}
