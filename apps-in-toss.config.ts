@@ -1,7 +1,7 @@
 import { defineConfig } from '@apps-in-toss/web-framework/config';
 
 export default defineConfig({
-  appName: 'salary-rank',
+  appName: 'payrank',
   permissions: [],
   navigationBar: {
     withBackButton: true,

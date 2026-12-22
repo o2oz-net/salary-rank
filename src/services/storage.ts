@@ -1,4 +1,5 @@
 import { Storage as TossStorage } from '@apps-in-toss/web-framework';
+import { isTossApp } from './env';
 
 const memory = new Map<string, string>();
 
@@ -28,17 +29,7 @@ function localRemove(key: string): void {
 
 function tossAvailable(): boolean {
   try {
-    const bridge = window as Window & {
-      ReactNativeWebView?: unknown;
-      __GRANITE_NATIVE_EMITTER?: unknown;
-      __appsInToss?: unknown;
-    };
-    const inToss =
-      Boolean(bridge.ReactNativeWebView) ||
-      Boolean(bridge.__GRANITE_NATIVE_EMITTER) ||
-      Boolean(bridge.__appsInToss) ||
-      /TossApp/i.test(navigator.userAgent);
-    return inToss && typeof TossStorage?.getItem === 'function';
+    return isTossApp() && typeof TossStorage?.getItem === 'function';
   } catch {
     return false;
   }

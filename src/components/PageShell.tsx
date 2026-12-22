@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { isTossApp } from '../services/env';
 
 export function PageShell({
   title,
@@ -11,12 +12,13 @@ export function PageShell({
   backTo?: string;
 }) {
   const navigate = useNavigate();
+  const showInAppBack = Boolean(backTo) && !isTossApp();
   return (
     <main className="page">
       {title ? (
         <header className="page__header">
-          {backTo ? (
-            <button type="button" className="icon-button" onClick={() => navigate(backTo)} aria-label="뒤로">
+          {showInAppBack ? (
+            <button type="button" className="icon-button" onClick={() => navigate(backTo!)} aria-label="뒤로">
               ‹
             </button>
           ) : null}

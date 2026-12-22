@@ -34,13 +34,15 @@ export function SubmitPage() {
 
   useEffect(() => {
     void restoreResult().then((saved) => {
-      if (!saved || params.get('salary')) return;
+      if (!saved) return;
       setCategoryId(saved.input.categoryId);
       setJobId(saved.input.jobId);
       setYears(String(saved.input.years));
       setAgeBand(saved.input.ageBand);
-      setSalaryManwon(String(Math.round(saved.input.salary / 10_000)));
       setCompanyGroup(saved.input.companyGroup);
+      if (!params.get('salary')) {
+        setSalaryManwon(String(Math.round(saved.input.salary / 10_000)));
+      }
     });
   }, [params]);
 

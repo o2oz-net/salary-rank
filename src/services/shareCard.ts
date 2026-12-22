@@ -233,10 +233,10 @@ export async function saveCanvasImage(canvas: HTMLCanvasElement, fileName: strin
 }
 
 export async function shareResultText(content: CardContent): Promise<'shared' | 'copied' | 'cancelled'> {
-  let link = `intoss://salary-rank?ref=share`;
+  let link = `intoss://payrank?ref=share`;
   try {
     const created = await Promise.race([
-      Share.createLink({ path: 'intoss://salary-rank?ref=share' }),
+      Share.createLink({ path: 'intoss://payrank?ref=share' }),
       new Promise<string>((_, reject) => window.setTimeout(() => reject(new Error('timeout')), 4000)),
     ]);
     if (created) link = created;

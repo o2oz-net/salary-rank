@@ -30,9 +30,11 @@ export function MonthlyPage() {
         <p className="hero__eyebrow">직군별 연봉 요약</p>
         <h2>{current ? `${current.month.replace('-', '년 ')}월` : '이번 달'} 리포트</h2>
         <p className="muted">
-          {report
-            ? `지금까지 익명 제출 ${report.totalSubmissions.toLocaleString('ko-KR')}건이 모였어요.`
-            : '제출 집계를 불러오지 못해 기준 통계의 직군별 중앙값을 보여드려요.'}
+          {!loaded
+            ? '리포트를 불러오는 중이에요.'
+            : report
+              ? `지금까지 익명 제출 ${report.totalSubmissions.toLocaleString('ko-KR')}건이 모였어요.`
+              : '제출 집계를 불러오지 못해 기준 통계의 직군별 중앙값을 보여드려요.'}
         </p>
       </section>
 
@@ -79,7 +81,6 @@ export function MonthlyPage() {
         })}
       </div>
 
-      {!loaded ? <p className="muted">리포트를 불러오는 중이에요.</p> : null}
       <p className="source-detail">
         {`직군별 제출이 5건 미만이면 국세청 근로소득 분포(${baselineYear}년 귀속)를 직군 기준으로 보정한 중앙값을 표시해요. 5년차 기준이에요.`}
       </p>

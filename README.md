@@ -20,7 +20,7 @@ npm run build:web
 npm run lint
 ```
 
-설계와 광고 배치는 [docs/DESIGN.md](docs/DESIGN.md)에 정리했습니다.
+전체 설계는 [docs/DESIGN.md](docs/DESIGN.md)에, 출시 등록 문구는 [store-assets/listing.md](store-assets/listing.md)에 정리했습니다.
 
 광고를 노출하려면 앱인토스 콘솔의 광고 그룹 ID를 `.env`에 넣습니다.
 
